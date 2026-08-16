@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stylish Name Generator</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #312e81, #701a75);
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #d1d5db;
+}
+
+.card {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #8b5cf6;
+    outline: none;
+    border-radius: 15px;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #111827;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #06b6d4;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+}
+
+.generate {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.generate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(6, 182, 212, 0.4);
+}
+
+.generate:active {
+    transform: scale(0.97);
+}
+
+.categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 15px 0;
+}
+
+.categories button {
+    flex-shrink: 0;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+.categories button.active {
+    background: #8b5cf6;
+}
+
+.style-box {
+    background: rgba(0,0,0,0.25);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.style-text {
+    flex: 1;
+    font-size: 20px;
+    word-break: break-word;
+}
+
+.copy-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 13px;
+    background: #06b6d4;
+    color: white;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    color: #d1d5db;
+    padding: 30px 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+<h1>✨ Stylish Name ✨</h1>
+
+<p>
+    اپنا نام لکھیں اور اسے خوبصورت اسٹائل میں تبدیل کریں
+</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="اپنا نام لکھیں..."
+        >
+
+        <button
+            class="generate"
+            onclick="generateNames()"
+        >
+            ✨ Generate
+        </button>
+
+
+        <div class="categories">
+
+            <button
+                class="active"
+                onclick="selectCategory('royal', this)"
+            >
+                👑 Royal
+            </button>
+
+            <button
+                onclick="selectCategory('cool', this)"
+            >
+                😎 Cool
+            </button>
+
+            <button
+                onclick="selectCategory('love', this)"
+            >
+                ❤️ Love
+            </button>
+
+            <button
+                onclick="selectCategory('attitude', this)"
+            >
+                🔥 Attitude
+            </button>
+
+            <button
+                onclick="selectCategory('gaming', this)"
+            >
+                🎮 Gaming
+            </button>
+
+            <button
+                onclick="selectCategory('cute', this)"
+            >
+                🌸 Cute
+            </button>
+
+            <button
+                onclick="selectCategory('dark', this)"
+            >
+                💀 Dark
+            </button>
+
+            <button
+                onclick="selectCategory('symbols', this)"
+            >
+                ✨ Symbols
+            </button>
+
+        </div>
+
+
+        <div id="results">
+
+            <div class="empty">
+                پہلے اپنا نام لکھیں اور Generate دبائیں۔
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let currentCategory = "royal";
+
+
+const styles = {
+
+royal: [
+"꧁༺ {name} ༻꧂",
+"♛ {name} ♛",
+"👑 {name} 👑",
+"༺♛ {name} ♛༻",
+"『♕ {name} ♕』",
+"⚜ {name} ⚜",
+"♔ {name} ♔",
+"꧁♛ {name} ♛꧂",
+"༒ {name} ༒",
+"♛『{name}』♛",
+"꧁👑 {name} 👑꧂",
+"♕༺ {name} ༻♕",
+"♔༺ {name} ༻♔",
+"👑『 {name} 』👑",
+"⚜『 {name} 』⚜",
+"♛༺ {name} ༻♛",
+"꧁♕ {name} ♕꧂",
+"♔『{name}』♔",
+"👑༒ {name} ༒👑",
+"⚜♛ {name} ♛⚜",
+"꧁༒ {name} ༒꧂",
+"♕ {name} ♕",
+"♔ {name} ♔",
+"♛༺ {name} ༻",
+"༺ {name} ༻♛",
+"👑༺ {name} ༻👑",
+"⚜ {name} ⚜",
+"♕『{name}』♕",
+"♔『{name}』♔",
+"꧁♔ {name} ♔꧂",
+"♛꧁ {name} ꧂♛",
+"👑꧁ {name} ꧂👑",
+"༺♕ {name} ♕༻",
+"༺♔ {name} ♔༻",
+"⚜༺ {name} ༻⚜",
+"♛⚜ {name} ⚜♛",
+"👑♕ {name} ♕👑",
+"♔⚜ {name} ⚜♔",
+"꧁༺♛ {name} ♛༻꧂",
+"꧁༺👑 {name} 👑༻꧂"
+],
+
+
+cool: [
+"★彡 {name} 彡★",
+"✦ {name} ✦",
+"メ {name} メ",
+"乂 {name} 乂",
+"ツ {name} ツ",
+"〆 {name} 〆",
+"×͜× {name}",
+"⚡ {name} ⚡",
+"☠ {name} ☠",
+"『 {name} 』",
+"★ {name} ★",
+"✧ {name} ✧",
+"✯ {name} ✯",
+"✪ {name} ✪",
+"✰ {name} ✰",
+"☄ {name} ☄",
+"⚡『{name}』⚡",
+"メ『{name}』メ",
+"乂『{name}』乂",
+"ツ『{name}』ツ",
+"〆『{name}』〆",
+"★『{name}』★",
+"✦『{name}』✦",
+"✯『{name}』✯",
+"✪『{name}』✪",
+"☠『{name}』☠",
+"⚡乂 {name} 乂⚡",
+"★彡 {name} 彡★",
+"✦彡 {name} 彡✦",
+"メ彡 {name} 彡メ",
+"乂彡 {name} 彡乂",
+"ツ彡 {name} 彡ツ",
+"〆彡 {name} 彡〆",
+"⚡彡 {name} 彡⚡",
+"☄彡 {name} 彡☄",
+"✪彡 {name} 彡✪",
+"✯彡 {name} 彡✯",
+"★乂 {name} 乂★",
+"✦メ {name} メ✦",
+"⚡ツ {name} ツ⚡"
+],
+
+
+love: [
+"♡ {name} ♡",
+"♥ {name} ♥",
+"💖 {name} 💖",
+"💗 {name} 💗",
+"💕 {name} 💕",
+"💞 {name} 💞",
+"💘 {name} 💘",
+"❣ {name} ❣",
+"ღ {name} ღ",
+"♡ゞ {name} ゞ♡",
+"💝 {name} 💝",
+"💓 {name} 💓",
+"💟 {name} 💟",
+"💌 {name} 💌",
+"💋 {name} 💋",
+"🌹 {name} 🌹",
+"🌷 {name} 🌷",
+"🥰 {name} 🥰",
+"😍 {name} 😍",
+"😘 {name} 😘",
+"♡『{name}』♡",
+"♥『{name}』♥",
+"💖『{name}』💖",
+"💗『{name}』💗",
+"💕『{name}』💕",
+"💞『{name}』💞",
+"💘『{name}』💘",
+"❣『{name}』❣",
+"ღ『{name}』ღ",
+"🌹『{name}』🌹",
+"♡༺ {name} ༻♡",
+"♥༺ {name} ༻♥",
+"💖༺ {name} ༻💖",
+"💗༺ {name} ༻💗",
+"💕༺ {name} ༻💕",
+"💞༺ {name} ༻💞",
+"💘༺ {name} ༻💘",
+"🌸♡ {name} ♡🌸",
+"🌷♡ {name} ♡🌷",
+"💝♡ {name} ♡💝"
+],
+
+
+attitude: [
+"😈 {name} 😈",
+"🔥 {name} 🔥",
+"⚡ {name} ⚡",
+"☠ {name} ☠",
+"♠ {name} ♠",
+"亗 {name} 亗",
+"乂 {name} 乂",
+"么 {name} 么",
+"『😎 {name} 😎』",
+"⚔ {name} ⚔",
+"😎 {name} 😎",
+"💀 {name} 💀",
+"👿 {name} 👿",
+"🖤 {name} 🖤",
+"⚔️ {name} ⚔️",
+"🔥『{name}』🔥",
+"😈『{name}』😈",
+"☠『{name}』☠",
+"亗『{name}』亗",
+"乂『{name}』乂",
+"么『{name}』么",
+"♠『{name}』♠",
+"⚡『{name}』⚡",
+"😎『{name}』😎",
+"💀『{name}』💀",
+"👿『{name}』👿",
+"⚔『{name}』⚔",
+"🔥༺ {name} ༻🔥",
+"😈༺ {name} ༻😈",
+"☠༺ {name} ༻☠",
+"亗༺ {name} ༻亗",
+"乂༺ {name} ༻乂",
+"么༺ {name} ༻么",
+"♠༺ {name} ༻♠",
+"⚡༺ {name} ༻⚡",
+"😎༺ {name} ༻😎",
+"💀༺ {name} ༻💀",
+"👿༺ {name} ༻👿",
+"⚔༺ {name} ༻⚔"
+],
+
+
+gaming: [
+"亗 {name} 亗",
+"乂 {name} 乂",
+"メ {name} メ",
+"〆 {name} 〆",
+"么 {name} 么",
+"『TG』{name}",
+"『BG』{name}",
+"『PRO』{name}",
+"⚔ {name} ⚔",
+"☠︎ {name} ☠︎",
+"『GOD』{name}",
+"『OP』{name}",
+"『KING』{name}",
+"『NOOB』{name}",
+"『LEGEND』{name}",
+"『BOSS』{name}",
+"亗『{name}』亗",
+"乂『{name}』乂",
+"メ『{name}』メ",
+"〆『{name}』〆",
+"么『{name}』么",
+"⚔『{name}』⚔",
+"☠『{name}』☠",
+"🎮 {name} 🎮",
+"🔥 {name} 🔥",
+"💀 {name} 💀",
+"⚡ {name} ⚡",
+"🎯 {name} 🎯",
+"🏆 {name} 🏆",
+"亗༺ {name} ༻亗",
+"乂༺ {name} ༻乂",
+"メ༺ {name} ༻メ",
+"〆༺ {name} ༻〆",
+"么༺ {name} ༻么",
+"⚔༺ {name} ༻⚔",
+"☠︎༺ {name} ༻☠︎",
+"『PRO』亗{name}亗",
+"『LEGEND』乂{name}乂",
+"『BOSS』⚡{name}⚡"
+],
+
+
+cute: [
+"🌸 {name} 🌸",
+"🌷 {name} 🌷",
+"🦋 {name} 🦋",
+"🐻 {name} 🐻",
+"🐼 {name} 🐼",
+"🌺 {name} 🌺",
+"✨ {name} ✨",
+"💫 {name} 💫",
+"🎀 {name} 🎀",
+"🌈 {name} 🌈",
+"💕 {name} 💕",
+"🩷 {name} 🩷",
+"💗 {name} 💗",
+"🐰 {name} 🐰",
+"🐱 {name} 🐱",
+"🐶 {name} 🐶",
+"🦄 {name} 🦄",
+"🌼 {name} 🌼",
+"🌻 {name} 🌻",
+"🍭 {name} 🍭",
+"🌸『{name}』🌸",
+"🌷『{name}』🌷",
+"🦋『{name}』🦋",
+"🐻『{name}』🐻",
+"🐼『{name}』🐼",
+"🌺『{name}』🌺",
+"✨『{name}』✨",
+"💫『{name}』💫",
+"🎀『{name}』🎀",
+"🌈『{name}』🌈",
+"🌸༺ {name} ༻🌸",
+"🌷༺ {name} ༻🌷",
+"🦋༺ {name} ༻🦋",
+"🐻༺ {name} ༻🐻",
+"🐼༺ {name} ༻🐼",
+"🌺༺ {name} ༻🌺",
+"✨༺ {name} ༻✨",
+"💫༺ {name} ༻💫",
+"🎀༺ {name} ༻🎀",
+"🌈༺ {name} ༻🌈"
+],
+
+
+dark: [
+"☠ {name} ☠",
+"༒ {name} ༒",
+"𓆩 {name} 𓆪",
+"🖤 {name} 🖤",
+"⚫ {name} ⚫",
+"☾ {name} ☽",
+"♠ {name} ♠",
+"🕷 {name} 🕷",
+"𖤐 {name} 𖤐",
+"⛓ {name} ⛓",
+"☠『{name}』☠",
+"༒『{name}』༒",
+"𓆩『{name}』𓆪",
+"🖤『{name}』🖤",
+"⚫『{name}』⚫",
+"☾『{name}』☽",
+"♠『{name}』♠",
+"🕷『{name}』🕷",
+"𖤐『{name}』𖤐",
+"⛓『{name}』⛓",
+"☠༺ {name} ༻☠",
+"༒༺ {name} ༻༒",
+"𓆩༺ {name} ༻𓆪",
+"🖤༺ {name} ༻🖤",
+"⚫༺ {name} ༻⚫",
+"☾༺ {name} ༻☽",
+"♠༺ {name} ༻♠",
+"🕷༺ {name} ༻🕷",
+"𖤐༺ {name} ༻𖤐",
+"⛓༺ {name} ༻⛓",
+"☠︎ {name} ☠︎",
+"† {name} †",
+"⚰ {name} ⚰",
+"🕸 {name} 🕸",
+"🌑 {name} 🌑",
+"🦇 {name} 🦇",
+"🖤⚡ {name} ⚡🖤",
+"☠︎༒ {name} ༒☠︎",
+"𖤐☠ {name} ☠𖤐"
+],
+
+
+symbols: [
+"『 {name} 』",
+"【 {name} 】",
+"《 {name} 》",
+"〈 {name} 〉",
+"〖 {name} 〗",
+"〘 {name} 〙",
+"〚 {name} 〛",
+"༺ {name} ༻",
+"꧁ {name} ꧂",
+"◥ {name} ◤",
+"◤ {name} ◥",
+"「 {name} 」",
+"〔 {name} 〕",
+"⟦ {name} ⟧",
+"⟨ {name} ⟩",
+"⦅ {name} ⦆",
+"⧼ {name} ⧽",
+"✦ {name} ✦",
+"✧ {name} ✧",
+"✯ {name} ✯",
+"✪ {name} ✪",
+"★ {name} ★",
+"☆ {name} ☆",
+"❖ {name} ❖",
+"◇ {name} ◇",
+"◆ {name} ◆",
+"◈ {name} ◈",
+"༒ {name} ༒",
+"⚜ {name} ⚜",
+"♛ {name} ♛",
+"♕ {name} ♕",
+"♔ {name} ♔",
+"♠ {name} ♠",
+"♣ {name} ♣",
+"♦ {name} ♦",
+"♥ {name} ♥",
+"☯ {name} ☯",
+"☀ {name} ☀",
+"☾ {name} ☽",
+"☮ {name} ☮"
+]
+
+};
+
+
+function selectCategory(category, button) {
+
+    currentCategory = category;
+
+    document
+        .querySelectorAll(".categories button")
+        .forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+    button.classList.add("active");
+
+    generateNames();
+}
+
+
+function generateNames() {
+
+    const name =
+        document.getElementById("nameInput").value.trim();
+
+    const results =
+        document.getElementById("results");
+
+    if (name === "") {
+
+        results.innerHTML =
+        '<div class="empty">پہلے اپنا نام لکھیں۔</div>';
+
+        return;
+    }
+
+    results.innerHTML = "";
+
+    styles[currentCategory].forEach(function(style) {
+
+        const finalName =
+            style.replace(/\{name\}/g, name);
+
+        const box =
+            document.createElement("div");
+
+        box.className = "style-box";
+
+        const text =
+            document.createElement("div");
+
+        text.className = "style-text";
+
+        text.textContent = finalName;
+
+        const copy =
+            document.createElement("button");
+
+        copy.className = "copy-btn";
+
+        copy.textContent = "Copy";
+
+        copy.onclick = function() {
+
+            navigator.clipboard.writeText(finalName)
+            .then(function() {
+
+                copy.textContent = "Copied!";
+
+                setTimeout(function() {
+                    copy.textContent = "Copy";
+                }, 1200);
+
+            })
+            .catch(function() {
+
+                alert("Copy نہیں ہو سکا۔");
+
+            });
+
+        };
+
+        box.appendChild(text);
+        box.appendChild(copy);
+
+        results.appendChild(box);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
